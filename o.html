@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فاضي؟</title>
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0B0B0C; color:#EDEAE4; font:16px/1.8 -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; text-align:center; padding:24px; box-sizing:border-box; }
+  .logo { width:84px; height:84px; border-radius:24px; background:#C9A45C; color:#0B0B0C; display:grid; place-items:center; font-size:48px; font-weight:800; margin:0 auto 16px; }
+  h1 { margin:0 0 6px; font-size:26px; }
+  p { color:#A9A59C; margin:0 0 22px; }
+  a.btn { display:block; background:#C9A45C; color:#0B0B0C; text-decoration:none; font-weight:700; border-radius:14px; padding:14px 20px; margin:10px auto; max-width:320px; }
+  a.ghost { background:transparent; color:#EDEAE4; border:1px solid #2A2A2F; }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo">؟</div>
+  <h1 id="t">عم نفتح تطبيق فاضي…</h1>
+  <p id="s">إذا ما انفتح لحاله، اكبس الزر.</p>
+  <a class="btn" id="open" href="#">افتح بتطبيق فاضي</a>
+  <a class="btn ghost" href="https://play.google.com/store/apps/details?id=jo.fadi.app">نزّل التطبيق من Google Play</a>
+</main>
+<script>
+  // A printed sticker or poster points here (o.html?u=chair/CODE or o.html?u=salon/ID), so the phone's
+  // own camera works too: this page hands the link to the app, or offers the store if it isn't installed.
+  var u = new URLSearchParams(location.search).get('u') || '';
+  if (!/^(chair\/[A-Za-z0-9]{6,12}|salon\/[0-9a-f-]{36})$/.test(u)) u = '';
+  var store = 'https://play.google.com/store/apps/details?id=jo.fadi.app';
+  var android = /android/i.test(navigator.userAgent);
+  var link = android
+    ? 'intent://' + u + '#Intent;scheme=fadi;package=jo.fadi.app;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : 'fadi://' + u;
+  if (/^chair\//.test(u)) { document.getElementById('t').textContent = 'قعدت عالكرسي؟'; document.getElementById('s').textContent = 'عم نفتح تطبيق فاضي ونسجّل إنك عالكرسي…'; }
+  document.getElementById('open').href = u ? link : store;
+  if (u) setTimeout(function () { location.href = link; }, 150);
+</script>
+</body>
+</html>
